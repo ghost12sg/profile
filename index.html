@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium UI/UX Designer | Portfolio</title>
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #030303;
+            --neon-cyan: #00f2ff;
+            --neon-purple: #bc13fe;
+            --neon-green: #25d366; 
+            --neon-blue: #0088cc;  
+            --neon-pink: #e1306c;  
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; cursor: none; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* CUSTOM CURSOR */
+        #cursor {
+            width: 20px; height: 20px;
+            background: var(--neon-cyan);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: screen;
+            box-shadow: 0 0 20px var(--neon-cyan), 0 0 40px var(--neon-cyan);
+            transition: transform 0.1s ease;
+        }
+
+        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            width: 90%; max-width: 1200px;
+            background: var(--glass); backdrop-filter: blur(20px);
+            border: 1px solid var(--border); border-radius: 100px;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 30px; z-index: 1000;
+        }
+        .logo { font-weight: 800; font-size: 1.2rem; text-decoration: none; color: white; }
+        .logo span { color: var(--neon-cyan); }
+        nav ul { display: flex; list-style: none; gap: 20px; }
+        nav ul li a { text-decoration: none; color: white; font-size: 0.85rem; opacity: 0.7; transition: 0.3s; }
+        nav ul li a:hover { opacity: 1; color: var(--neon-cyan); }
+
+        /* HERO */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-size: clamp(3rem, 12vw, 7rem); font-weight: 800; line-height: 0.9; margin-bottom: 20px; }
+        .hero h1 span { color: transparent; -webkit-text-stroke: 1px white; opacity: 0.5; }
+        .hero p { max-width: 600px; color: #888; font-size: 1.1rem; margin-bottom: 30px; }
+
+        /* SECTIONS */
+        .container { max-width: 1200px; margin: 0 auto; padding: 100px 20px; }
+        .section-title { font-size: 3.5rem; margin-bottom: 60px; text-align: center; font-weight: 800; }
+        .section-title span { color: var(--neon-cyan); }
+
+        /* PROJECTS GRID */
+        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 40px; }
+        
+        .project-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            overflow: hidden;
+            transition: 0.5s;
+            position: relative;
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+
+        .project-img-wrapper {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s ease;
+        }
+
+        .project-card:hover .project-img-wrapper img {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .project-content { padding: 25px; }
+        .project-content h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .project-content p { color: #888; font-size: 0.95rem; margin-bottom: 20px; }
+
+        .view-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--neon-cyan);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-card:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 40px rgba(0, 242, 255, 0.1);
+            transform: translateY(-10px);
+        }
+
+        /* CONTACT TILES */
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 50px; }
+        .social-card {
+            display: flex; align-items: center; justify-content: center; gap: 15px;
+            padding: 30px; border-radius: 25px; text-decoration: none; color: white;
+            font-weight: 700; font-size: 1.2rem; transition: 0.4s; border: 1px solid var(--border);
+            background: rgba(255,255,255,0.02);
+        }
+        .social-card i { font-size: 2rem; }
+        
+        .instagram:hover { background: var(--neon-pink); box-shadow: 0 0 30px var(--neon-pink); border-color: transparent; }
+        .whatsapp:hover { background: var(--neon-green); box-shadow: 0 0 30px var(--neon-green); border-color: transparent; }
+        .telegram:hover { background: var(--neon-blue); box-shadow: 0 0 30px var(--neon-blue); border-color: transparent; }
+
+        .btn {
+            padding: 15px 40px; border-radius: 50px; background: var(--neon-cyan);
+            color: black; text-decoration: none; font-weight: 700; box-shadow: 0 0 20px var(--neon-cyan);
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            * { cursor: auto; }
+            #cursor { display: none; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="cursor"></div>
+    <canvas id="bg-canvas"></canvas>
+
+    <nav>
+        <a href="#" class="logo">DESIGN<span>ER.</span></a>
+        <ul>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" style="text-decoration:none; font-weight:bold; color:var(--neon-cyan);">LET'S TALK</a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero" class="hero">
+        <h1 class="reveal">CRAFTING <span>DIGITAL</span><br>ART</h1>
+        <p class="reveal">High-end UI/UX Designer specializing in 3D interactive experiences and premium branding.</p>
+        <div class="reveal">
+            <a href="#projects" class="btn">SEE MY WORK</a>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="container">
+        <h2 class="section-title">Selected <span>Works</span></h2>
+        <div class="project-grid">
+            
+            <!-- PROJECT 1 -->
+            <a href="https://behance.net" target="_blank" class="project-card reveal">
+                <div class="project-img-wrapper">
+                    <!-- Replace with your project image -->
+                    <img src="https://images.unsplash.com/photo-1614028674026-a65e31bfd27c?auto=format&fit=crop&q=80&w=1000" alt="Project 1">
+                </div>
+                <div class="project-content">
+                    <h3>Cyber-X Dashboard</h3>
+                    <p>Modern dark-themed analytics platform for SaaS.</p>
+                    <div class="view-btn">View Case Study <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+            <!-- PROJECT 2 -->
+            <a href="https://dribbble.com" target="_blank" class="project-card reveal">
+                <div class="project-img-wrapper">
+                    <!-- Replace with your project image -->
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=1000" alt="Project 2">
+                </div>
+                <div class="project-content">
+                    <h3>Nova Fitness App</h3>
+                    <p>A mobile fitness experience with 3D avatars.</p>
+                    <div class="view-btn">View Case Study <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+            <!-- PROJECT 3 -->
+            <a href="https://github.com" target="_blank" class="project-card reveal">
+                <div class="project-img-wrapper">
+                    <!-- Replace with your project image -->
+                    <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&q=80&w=1000" alt="Project 3">
+                </div>
+                <div class="project-content">
+                    <h3>Crypto Wallet UI</h3>
+                    <p>Minimalist crypto trading and wallet interface.</p>
+                    <div class="view-btn">View Case Study <i class="fas fa-arrow-right"></i></div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container">
+        <h2 class="section-title">Get <span>In Touch</span></h2>
+        
+        <div class="contact-grid">
+            <a href="https://instagram.com/your_id" target="_blank" class="social-card instagram reveal">
+                <i class="fab fa-instagram"></i> Instagram
+            </a>
+            <a href="https://wa.me/91XXXXXXXXXX" target="_blank" class="social-card whatsapp reveal">
+                <i class="fab fa-whatsapp"></i> WhatsApp
+            </a>
+            <a href="https://t.me/your_id" target="_blank" class="social-card telegram reveal">
+                <i class="fab fa-telegram"></i> Telegram
+            </a>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        // CURSOR
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: 0.1 });
+        });
+
+        // THREE.JS 3D BACKGROUND
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('bg-canvas'), alpha: true, antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const geometry = new THREE.IcosahedronGeometry(2, 1);
+        const material = new THREE.MeshBasicMaterial({ color: 0x00f2ff, wireframe: true, transparent: true, opacity: 0.1 });
+        const sphere = new THREE.Mesh(geometry, material);
+        scene.add(sphere);
+
+        const partGeo = new THREE.BufferGeometry();
+        const pos = new Float32Array(2000 * 3);
+        for(let i=0; i<6000; i++) pos[i] = (Math.random() - 0.5) * 10;
+        partGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        const particles = new THREE.Points(partGeo, new THREE.PointsMaterial({ size: 0.005, color: 0xffffff, opacity: 0.5 }));
+        scene.add(particles);
+
+        camera.position.z = 5;
+
+        function animate() {
+            requestAnimationFrame(animate);
+            sphere.rotation.y += 0.001;
+            particles.rotation.y += 0.0002;
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // GSAP
+        gsap.registerPlugin(ScrollTrigger);
+        gsap.utils.toArray(".reveal").forEach(el => {
+            gsap.from(el, {
+                scrollTrigger: { trigger: el, start: "top 90%" },
+                y: 50, opacity: 0, duration: 1, ease: "power3.out"
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
